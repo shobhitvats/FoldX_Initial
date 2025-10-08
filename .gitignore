@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Logs
+*.log
+logs/
+foldx_api.log
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+foldx_job_*/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# FoldX files (don't commit binary)
+foldx_binary/
+foldx
+rotabase.txt
+rotabase/
+
+# Example PDB files (large)
+*.pdb
+*.ent
+
+# Docker
+docker-compose.override.yml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project specific
+batch_results.json
+example_protein.pdb
+protein*.pdb

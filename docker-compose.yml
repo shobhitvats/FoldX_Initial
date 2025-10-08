@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  foldx-api:
+    build: .
+    container_name: foldx-mutation-api
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FOLDX_BINARY=/opt/foldx/foldx
+      - FOLDX_ROTABASE=/opt/foldx/rotabase
+      - LOG_LEVEL=INFO
+    volumes:
+      # Mount logs directory for persistence
+      - ./logs:/app/logs
+      # Optional: mount FoldX binary if not baked into image
+      # - ./foldx_binary:/opt/foldx
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - foldx-network
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+networks:
+  foldx-network:
+    driver: bridge
